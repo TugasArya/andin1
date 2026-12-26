@@ -313,22 +313,7 @@ img{ max-width:100%; display:block; }
 }
 
 /* Cross-browser maroon top strip with cream downward triangles */
-.hero-top-trim{
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  height:26px;
-  z-index:4;
-  pointer-events:none;
-  background-color:var(--maroon);
-  background-image:
-    linear-gradient(135deg, var(--cream) 50%, transparent 50%),
-    linear-gradient(225deg, var(--cream) 50%, transparent 50%);
-  background-position:0 100%, 0 100%;
-  background-size:20px 12px;
-  background-repeat:repeat-x;
-}
+/* Maroon top band with maroon triangles hanging DOWN into the cream section */
 
 .hero-floral{
   position:absolute;
