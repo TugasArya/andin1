@@ -1,1 +1,983 @@
 
+/* ============ BASE & MANUAL TEXTURE CONTROLS ============ */
+:root{
+  /* Base colors */
+  --maroon:      #6B1E2E;
+  --maroon-dark: #4A1420;
+  --cream:       #F5F1E8;
+  --olive-pill:  #9D9A84;
+  --gold:        #C9A227;
+  --gold-soft:   #EAD7A1;
+  --text:        #3A2A2A;
+  --muted-dark:  #5A4A4A;
+
+  /* Background & ornament files in img/ */
+  --bg-cream-img:  url('../img/bg-cream-floral.png');
+  --bg-maroon-img: url('../img/bg-maroon-petals.png');
+  --bg-lace-img:   url('../img/lace-divider.png');
+
+  /* === MANUAL OPACITY DIALS === */
+  --cream-texture-opacity:  1;
+  --maroon-texture-opacity: 1;
+  --lace-opacity:           1;
+
+  /* Smooth motion curves */
+  --flow-ease:     cubic-bezier(0.16, 1, 0.3, 1);
+  --flow-duration: 0.95s;
+
+  /* Typography */
+  --font-script: 'Great Vibes', cursive;
+  --font-serif:  'Cormorant Garamond', serif;
+  --font-arabic: 'Amiri', serif;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family:var(--font-serif);
+  color:var(--text);
+  background:var(--maroon-dark);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+img{ max-width:100%; display:block; }
+
+/* ============ TWO-TONE RAW BACKGROUNDS ============ */
+.tone-light{
+  position:relative;
+  color:var(--text);
+  background-color:var(--cream);
+  overflow:hidden;
+  isolation:isolate;
+}
+
+.tone-light::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:var(--bg-cream-img);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  opacity:var(--cream-texture-opacity);
+  pointer-events:none;
+  z-index:0;
+}
+
+.tone-light > *{
+  position:relative;
+  z-index:1;
+}
+
+.tone-maroon{
+  position:relative;
+  color:var(--cream);
+  background-color:var(--maroon-dark);
+  overflow:hidden;
+  isolation:isolate;
+}
+
+.tone-maroon::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:var(--bg-maroon-img);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  opacity:var(--maroon-texture-opacity);
+  pointer-events:none;
+  z-index:0;
+}
+
+.tone-maroon > *{
+  position:relative;
+  z-index:1;
+}
+
+/* ============ STATIC FLIPPED LACE DIVIDER STRIP ============ */
+.lace-divider{
+  position:relative;
+  z-index:4;
+  width:100%;
+  height:18px;
+  opacity:var(--lace-opacity);
+  background-color:var(--cream);
+  background-image:var(--bg-lace-img);
+  background-repeat:repeat-x;
+  background-position:center;
+  background-size:auto 100%;
+  transform:scaleY(-1);
+  transform-origin:center;
+}
+
+/* ============ COVER ============ */
+.cover{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:2rem;
+  transition:opacity .9s var(--flow-ease), visibility .9s var(--flow-ease), transform 1s var(--flow-ease);
+}
+.cover.is-hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translateY(-16px) scale(1.02);
+}
+
+.cover__inner{ max-width:420px; }
+
+.cover__label{
+  font-family:var(--font-serif);
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  font-size:.8rem;
+  margin-bottom:.5rem;
+}
+.cover__names{
+  font-family:var(--font-script);
+  font-size:3.2rem;
+  font-weight:400;
+  line-height:1.1;
+  margin:.5rem 0;
+}
+.cover__date{
+  letter-spacing:.25em;
+  margin-bottom:2rem;
+}
+.cover__to{
+  margin-bottom:2rem;
+  font-size:.95rem;
+}
+#guest-name{
+  font-family:var(--font-script);
+  font-size:1.7rem;
+  display:inline-block;
+  margin-top:.3rem;
+}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-block;
+  font-family:var(--font-serif);
+  font-size:.95rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:.7rem 1.6rem;
+  border:1px solid var(--gold);
+  background:rgba(74, 20, 32, 0.35);
+  color:inherit;
+  border-radius:2px;
+  cursor:pointer;
+  transition:background .35s var(--flow-ease), color .35s var(--flow-ease), transform .35s var(--flow-ease);
+  text-decoration:none;
+}
+.btn:hover{
+  background:var(--gold);
+  color:var(--maroon-dark);
+  transform:translateY(-2px);
+}
+.btn--small{ font-size:.75rem; padding:.5rem 1rem; margin-top:.8rem; }
+.btn--wide{ width:100%; }
+
+.btn--pill{
+  border-radius:999px;
+  padding:.55rem 1.75rem;
+  text-transform:none;
+  letter-spacing:.04em;
+  background:rgba(255,255,255,.78);
+  color:var(--text);
+  border-color:rgba(90,74,74,.45);
+}
+.btn--pill:hover{
+  background:var(--maroon);
+  color:var(--cream);
+  border-color:var(--maroon);
+}
+
+.btn--dark-outline{
+  color:var(--maroon);
+  background:rgba(255,255,255,.72);
+  border-color:var(--maroon);
+}
+.btn--dark-outline:hover{
+  background:var(--maroon);
+  color:var(--cream);
+}
+
+/* ============ MAIN INVITATION ============ */
+.invitation{
+  max-width:480px;
+  margin:0 auto;
+  background:var(--maroon-dark);
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 0 40px rgba(0,0,0,.45);
+}
+
+.section{
+  position:relative;
+  padding:3.25rem 1.75rem;
+  text-align:center;
+}
+
+.section__title{
+  font-family:var(--font-script);
+  font-size:2.2rem;
+  font-weight:400;
+  color:var(--maroon);
+  margin-bottom:1.25rem;
+}
+
+.section__title--caps{
+  font-family:var(--font-serif);
+  font-size:1.15rem;
+  font-weight:600;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  color:var(--cream);
+}
+
+.tone-maroon .section__title{
+  color:var(--gold-soft);
+}
+
+.divider-line{
+  width:90px;
+  height:1px;
+  background:rgba(201,162,39,.55);
+  margin:2.25rem auto;
+}
+
+/* ---- TYPEWRITER EFFECT (BAND 1) ---- */
+[data-typewriter]{
+  position:relative;
+  white-space:normal;
+}
+
+[data-typewriter].is-typing::after{
+  content:"|";
+  display:inline-block;
+  margin-left:2px;
+  color:currentColor;
+  animation:typewriter-caret .75s steps(1, end) infinite;
+}
+
+.verse-pill [data-typewriter].is-typing::after{
+  color:#FAF7F0;
+}
+
+.verse__ref{
+  display:block;
+  margin-top:.2rem;
+  font-style:italic;
+  font-size:.9rem;
+  color:#FAF7F0;
+}
+
+@keyframes typewriter-caret{
+  0%, 49% { opacity:1; }
+  50%, 100% { opacity:0; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  [data-typewriter].is-typing::after{
+    display:none;
+  }
+}
+
+/* ---- HERO, MONOGRAM & VERSE (BIGGER QA + BIGGER FLORALS) ---- */
+.section--hero{
+  position:relative;
+  padding:3.55rem 1.35rem 3.25rem;
+  min-height:680px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.hero__inner{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:410px;
+}
+
+/* Cross-browser maroon top strip with cream downward triangles */
+.hero-top-trim{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:26px;
+  z-index:4;
+  pointer-events:none;
+  background-color:var(--maroon);
+  background-image:
+    linear-gradient(135deg, var(--cream) 50%, transparent 50%),
+    linear-gradient(225deg, var(--cream) 50%, transparent 50%);
+  background-position:0 100%, 0 100%;
+  background-size:20px 12px;
+  background-repeat:repeat-x;
+}
+
+.hero-floral{
+  position:absolute;
+  top:16px;
+  width:148px;
+  max-width:38%;
+  height:auto;
+  object-fit:contain;
+  pointer-events:none;
+  z-index:1;
+  filter:drop-shadow(0 5px 9px rgba(58,42,42,.16));
+}
+
+.hero-floral--left{ left:-14px; }
+.hero-floral--right{ right:-14px; transform:scaleX(-1); }
+
+.qa-monogram{
+  width:128px;
+  height:auto;
+  margin:0 auto 1.25rem;
+}
+
+.opening-prayer{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:1rem;
+  line-height:1.52;
+  color:#4A3A3A;
+  max-width:235px;
+  margin:0 auto 1.6rem;
+}
+
+.verse-pill{
+  background:rgba(138, 132, 108, 0.78);
+  color:#FAF7F0;
+  padding:1.35rem 1.2rem;
+  border-radius:36px;
+  margin:0 auto 2.1rem;
+  max-width:350px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
+}
+
+.verse{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:.94rem;
+  line-height:1.45;
+  margin:0;
+}
+
+.verse__ref{
+  display:block;
+  margin-top:.2rem;
+  font-style:italic;
+  font-size:.9rem;
+  color:#FAF7F0;
+}
+
+.greeting{
+  font-family:var(--font-serif);
+  font-size:1.02rem;
+  line-height:1.42;
+  color:#3E3030;
+  max-width:320px;
+  margin:0 auto;
+}
+
+@media (max-width: 420px){
+  .hero-floral{
+    width:124px;
+    top:18px;
+  }
+  .hero-floral--left{ left:-16px; }
+  .hero-floral--right{ right:-16px; }
+
+  .qa-monogram{
+    width:108px;
+    margin-bottom:1.05rem;
+  }
+  .opening-prayer{
+    font-size:.93rem;
+    max-width:205px;
+  }
+  .verse-pill{
+    padding:1.15rem .95rem;
+    border-radius:28px;
+  }
+  .verse{
+    font-size:.88rem;
+  }
+}
+
+/* ---- COUPLE (MAROON BAND) ---- */
+.person-block{ margin:0 auto; }
+
+.lace-frame-box{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  max-width:220px;
+  aspect-ratio:3 / 4;
+  margin:0 auto 1.1rem;
+}
+
+.lace-frame-img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.person__name{
+  font-family:var(--font-script);
+  font-size:2.15rem;
+  font-weight:400;
+  color:var(--cream);
+  line-height:1.15;
+  margin-bottom:.35rem;
+}
+
+.person__parents-label{
+  font-style:italic;
+  font-size:.9rem;
+  color:var(--gold-soft);
+  margin-bottom:.2rem;
+}
+
+.person__meta{
+  font-size:.9rem;
+  color:var(--cream);
+  line-height:1.45;
+}
+
+.ampersand{
+  font-family:var(--font-script);
+  font-size:2.4rem;
+  color:var(--cream);
+  margin:1.5rem auto;
+  line-height:1;
+}
+
+/* ---- DETAIL KEGIATAN (CREAM BAND) ---- */
+.section--details .section__title{
+  font-style:italic;
+  font-size:2.1rem;
+  color:#2B1D1D;
+  margin-bottom:1.85rem;
+}
+
+.event{ margin-bottom:2rem; }
+.event:last-child{ margin-bottom:0; }
+
+.event__icon{
+  width:46px;
+  height:46px;
+  margin:0 auto .65rem;
+  object-fit:contain;
+}
+
+.event__name{
+  font-family:var(--font-serif);
+  font-size:1rem;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:#2B1D1D;
+  margin-bottom:.4rem;
+}
+
+.event__meta{
+  font-family:var(--font-serif);
+  font-size:.94rem;
+  font-weight:600;
+  letter-spacing:.12em;
+  color:#3A2A2A;
+}
+
+.event__venue{
+  font-family:var(--font-serif);
+  font-size:.95rem;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#3A2A2A;
+}
+
+/* ---- COUNTDOWN (TANPA BORDER, FONT KONSISTEN) ---- */
+.countdown{
+  max-width:360px;
+  margin:0 auto 2.2rem;
+  padding:1.15rem .9rem;
+  border-radius:18px;
+  background:rgba(255,255,255,.76);
+  border:none;
+  box-shadow:0 8px 20px rgba(58,42,42,.06);
+  font-family:var(--font-serif);
+}
+
+.countdown__icon{
+  width:44px;
+  height:44px;
+  margin:0 auto .55rem;
+  object-fit:contain;
+}
+
+.countdown__label{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:.92rem;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--maroon);
+  margin-bottom:.8rem;
+}
+
+.countdown__grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:.5rem;
+}
+
+.countdown__box{
+  background:rgba(245,241,232,.92);
+  border:none;
+  border-radius:12px;
+  padding:.6rem .25rem;
+}
+
+.countdown__num{
+  display:block;
+  font-family:var(--font-serif);
+  font-size:1.4rem;
+  font-weight:700;
+  line-height:1.15;
+  color:#2B1D1D;
+  font-variant-numeric:tabular-nums;
+}
+
+.countdown__unit{
+  display:block;
+  font-family:var(--font-serif);
+  font-size:.76rem;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#4A3A3A;
+  margin-top:.22rem;
+}
+
+.countdown__done{
+  margin-top:.7rem;
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:.95rem;
+  color:var(--maroon);
+  font-weight:700;
+}
+
+/* ---- KETENTUAN & CATATAN (MAROON BAND) ---- */
+.rules-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+  margin-bottom:2rem;
+}
+
+.rule-item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.5rem;
+  font-size:.86rem;
+  font-style:italic;
+  color:var(--cream);
+}
+
+.rule-item__icon{
+  width:56px;
+  height:56px;
+  object-fit:contain;
+}
+
+.note-card{
+  position:relative;
+  width:100%;
+  max-width:390px;
+  margin:0 auto;
+  padding:3.35rem 2.85rem;
+  color:#4A3E3E;
+  overflow:hidden;
+}
+
+.note-card__frame{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+  pointer-events:none;
+  z-index:0;
+}
+
+.note-card__content{
+  position:relative;
+  z-index:1;
+}
+
+.note-card__title{
+  font-family:var(--font-serif);
+  font-size:.82rem;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:#4A3E3E;
+  margin-bottom:.75rem;
+}
+
+.note-card p{
+  font-style:italic;
+  font-size:.77rem;
+  line-height:1.48;
+  margin-bottom:.65rem;
+}
+
+.note-card p:last-child{ margin-bottom:0; }
+
+.note-card__closing{
+  font-weight:600;
+  font-size:.8rem;
+  color:var(--maroon);
+}
+
+.botanical-sprig--bottom{
+  width:64px;
+  margin:1.75rem auto 0;
+}
+
+@media (max-width: 390px){
+  .note-card{
+    padding:3rem 2.35rem;
+  }
+  .note-card__title{
+    font-size:.76rem;
+    letter-spacing:.16em;
+  }
+  .note-card p{
+    font-size:.72rem;
+    line-height:1.44;
+  }
+}
+
+/* ---- RSVP, AMPLOP DIGITAL & WISHES (CREAM BAND) ---- */
+.rsvp-form, .wish-form{
+  display:flex;
+  flex-direction:column;
+  gap:.75rem;
+  max-width:340px;
+  margin:0 auto;
+  text-align:left;
+}
+.radio{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  font-size:.95rem;
+  cursor:pointer;
+  color:var(--text);
+}
+.rsvp-input,
+.wish-form input,
+.wish-form textarea{
+  font-family:var(--font-serif);
+  font-size:.95rem;
+  padding:.65rem .9rem;
+  border:1px solid rgba(107,30,46,.3);
+  background:rgba(255,255,255,.82);
+  color:var(--text);
+  border-radius:2px;
+  width:100%;
+  resize:vertical;
+}
+.rsvp-msg{
+  font-size:.88rem;
+  color:var(--maroon);
+  text-align:center;
+  font-weight:600;
+}
+
+.gift-inline{
+  max-width:360px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.gift-inline__title{
+  font-family:var(--font-script);
+  font-size:2.2rem;
+  font-weight:400;
+  color:var(--maroon);
+  margin-bottom:.75rem;
+  line-height:1.15;
+}
+
+.gift-inline__text{
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:.96rem;
+  line-height:1.6;
+  color:var(--muted-dark);
+  margin:0 auto 1.25rem;
+}
+
+.gift-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  font-family:var(--font-serif);
+  font-style:italic;
+  font-size:.95rem;
+  letter-spacing:.04em;
+  color:var(--maroon);
+  background:rgba(255,255,255,.78);
+  border:1px solid var(--maroon);
+  border-radius:999px;
+  padding:.55rem 1.65rem;
+  cursor:pointer;
+  transition:transform .3s var(--flow-ease), background .3s var(--flow-ease), color .3s var(--flow-ease);
+}
+
+.gift-cta:hover{
+  background:var(--maroon);
+  color:var(--cream);
+  transform:translateY(-2px);
+}
+
+.gift-cards{
+  margin-top:1.25rem;
+  display:grid;
+  gap:.95rem;
+}
+
+.gift-cards[hidden]{
+  display:none;
+}
+
+.bank-card{
+  background:rgba(255,255,255,.92);
+  color:var(--text);
+  border-radius:18px;
+  padding:1.25rem 1.35rem;
+  text-align:left;
+  box-shadow:0 8px 22px rgba(58,42,42,.12);
+  border:1px solid rgba(107,30,46,.22);
+}
+
+.bank-card__top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:1.05rem;
+}
+
+.bank-card__chip{
+  width:36px;
+  height:26px;
+  border-radius:5px;
+  background:linear-gradient(135deg, #E5C875, #B88E22);
+  border:1px solid rgba(90,74,74,.25);
+}
+
+.bank-card__brand{
+  font-family:var(--font-serif);
+  font-weight:700;
+  font-size:1.1rem;
+  letter-spacing:.14em;
+}
+
+.bank-card__brand--bni{ color:#006677; }
+.bank-card__brand--bca{ color:#00529C; }
+
+.bank-card__number{
+  font-family:var(--font-serif);
+  font-size:1.3rem;
+  font-weight:600;
+  letter-spacing:.14em;
+  color:var(--text);
+  margin-bottom:.25rem;
+}
+
+.bank-card__bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+}
+
+.bank-card__holder{
+  font-family:var(--font-serif);
+  font-size:.86rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted-dark);
+}
+
+.copy-btn{
+  font-family:var(--font-serif);
+  font-size:.85rem;
+  font-weight:600;
+  color:var(--maroon);
+  background:#FFFFFF;
+  border:1px solid rgba(107,30,46,.35);
+  border-radius:10px;
+  padding:.38rem .95rem;
+  cursor:pointer;
+  transition:background .25s var(--flow-ease), color .25s var(--flow-ease);
+}
+
+.copy-btn:hover,
+.copy-btn.is-copied{
+  background:var(--maroon);
+  color:var(--cream);
+  border-color:var(--maroon);
+}
+
+.wish-list{
+  margin-top:1.5rem;
+  display:flex;
+  flex-direction:column;
+  gap:.75rem;
+  max-height:280px;
+  overflow-y:auto;
+  padding-right:.25rem;
+}
+.wish{
+  background:rgba(255,255,255,.78);
+  color:var(--text);
+  border-left:3px solid var(--gold);
+  padding:.65rem .85rem;
+  font-size:.9rem;
+  text-align:left;
+}
+.wish strong{
+  color:var(--maroon);
+  display:block;
+  margin-bottom:.2rem;
+}
+
+/* ---- CLOSING (MAROON BAND) ---- */
+.section--closing{ padding-bottom:4.5rem; color:var(--cream); }
+.closing__text{ margin-bottom:.9rem; font-size:.95rem; }
+.closing__prayer{ font-style:italic; margin-bottom:.9rem; font-size:.95rem; }
+.closing__thanks{ margin-bottom:1.25rem; font-size:.95rem; }
+.closing__names{
+  font-family:var(--font-script);
+  font-size:2.6rem;
+  font-weight:400;
+  color:var(--gold-soft);
+  line-height:1.1;
+}
+.closing__hashtag{
+  margin-top:.4rem;
+  font-size:.9rem;
+  letter-spacing:.12em;
+  color:var(--cream);
+  font-weight:600;
+}
+
+/* ============ SCROLL CHOREOGRAPHY ============ */
+[data-parallax]{
+  transform:translate3d(0, var(--parallax-offset, 0px), 0);
+  will-change:transform;
+}
+
+.flow-ready [data-flow]{
+  opacity:0;
+  will-change:transform, opacity;
+  transition:
+    opacity var(--flow-duration) var(--flow-ease) var(--flow-delay, 0ms),
+    transform var(--flow-duration) var(--flow-ease) var(--flow-delay, 0ms);
+}
+
+.flow-ready [data-flow="fade-up"]{
+  transform:translate3d(0, 32px, 0);
+}
+
+.flow-ready [data-flow="scale-in"]{
+  transform:translate3d(0, 20px, 0) scale(0.93);
+}
+
+.flow-ready [data-flow="card"]{
+  transform:translate3d(0, 38px, 0) scale(0.97);
+}
+
+.flow-ready [data-flow].is-visible{
+  opacity:1;
+  transform:translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  [data-parallax]{ transform:none; }
+  .flow-ready [data-flow],
+  .flow-ready [data-flow].is-visible{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+  .music-toggle.is-playing{ animation:none; }
+}
+
+/* ============ OPTIONAL FALLING LEAVES LAYER ============ */
+.falling-leaves-canvas{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  pointer-events:none;
+  z-index:45;
+  opacity:0;
+  transition:opacity .45s var(--flow-ease);
+}
+
+.falling-leaves-canvas.is-active{
+  opacity:1;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .falling-leaves-canvas{
+    display:none !important;
+  }
+}
+
+/* ============ MUSIC TOGGLE ============ */
+.music-toggle{
+  position:fixed;
+  bottom:1rem;
+  right:1rem;
+  z-index:50;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  background:var(--maroon);
+  color:var(--cream);
+  font-size:1.2rem;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+.music-toggle.is-playing{ animation:spin 3s linear infinite; }
+
+@keyframes spin{ to{ transform:rotate(360deg); } }
