@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan — Qasmal &amp; Andin (#qasandineverafter)</title>
+
+  <!-- Google Fonts: script for names, serif for body, Arabic for verse -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Amiri&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ COVER / OPENING SCREEN ============ -->
+  <section class="cover tone-maroon" id="cover">
+    <div class="cover__inner">
+      <p class="cover__label">The Wedding of</p>
+      <h1 class="cover__names">Qasmal &amp; Andin</h1>
+      <p class="cover__date">30 . 01 . 2027</p>
+
+      <!-- Personalized guest name (filled by JS from ?to= param) -->
+      <p class="cover__to">
+        Kepada Bapak/Ibu/Saudara/i<br>
+        <span id="guest-name">Tamu Undangan</span>
+      </p>
+
+      <button class="btn btn--open" id="open-invitation">Buka Undangan</button>
+    </div>
+  </section>
+
+  <!-- ============ MAIN INVITATION ============ -->
+  <main class="invitation" id="invitation">
+
+    <!-- ---- BAND 1 (LIGHT CREAM): FLORAL FRAME, MONOGRAM, VERSE & GREETING ---- -->
+    <section class="section tone-light section--hero">
+      <div class="hero-top-trim" aria-hidden="true"></div>
+      <img src="img/floral-left.png" alt="" class="hero-floral hero-floral--left" onerror="this.style.display='none'" />
+      <img src="img/floral-left.png" alt="" class="hero-floral hero-floral--right" onerror="this.style.display='none'" />
+
+      <div class="hero__inner">
+        <div data-parallax="-0.04">
+          <img src="img/qa-monogram.png" alt="Q &amp; A" class="qa-monogram" data-flow="fade-up" onerror="this.style.display='none'" />
+        </div>
+
+        <p class="opening-prayer" data-flow="fade-up" data-typewriter>
+          Dalam nama Allah, kami memulai sebuah perjalanan. Dengan iman sebagai
+          pijakan, cinta sebagai penguat, dan doa sebagai pengiring, semoga setiap
+          langkah rumah tangga kami senantiasa berada dalam ridha dan
+          keberkahan-Nya.
+        </p>
+
+        <div class="verse-pill" data-flow="card">
+          <p class="verse" data-typewriter data-typewriter-ref="(Surah Ar Rum ayat 21)">
+            Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan
+            pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa
+            tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih
+            sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat
+            tanda-anda (kebesaran Allah) bagi kaum yang berpikir.
+          </p>
+        </div>
+
+        <p class="greeting" data-flow="fade-up">
+          Dengan penuh rasa syukur, kami bermaksud mengundang
+          Bapak/Ibu/Saudara/i untuk hadir dan menjadi bagian dari hari
+          istimewa kami.
+        </p>
+      </div>
+    </section>
+
+    <div class="lace-divider" aria-hidden="true"></div>
+
+    <!-- ---- BAND 2 (MAROON PETALS): COUPLE ---- -->
+    <section class="section tone-maroon section--couple">
+      <!-- Groom -->
+      <div class="person-block" data-flow="fade-up">
+        <div class="lace-frame-box" data-parallax="-0.035">
+          <img src="img/lace-frame.png" alt="" class="lace-frame-img" onerror="this.style.display='none'" />
+        </div>
+        <h2 class="person__name">Qasmal Maulana, S.E</h2>
+        <p class="person__parents-label">Putra dari</p>
+        <p class="person__meta">
+          Bapak Prof. Dr. Ir Mohd Iqbal, M.T dan<br>
+          Ibu Rina Maulina, S.E
+        </p>
+      </div>
+
+      <div class="ampersand" data-flow="scale-in">&amp;</div>
+
+      <!-- Bride -->
+      <div class="person-block" data-flow="fade-up">
+        <div class="lace-frame-box" data-parallax="0.035">
+          <img src="img/lace-frame.png" alt="" class="lace-frame-img" onerror="this.style.display='none'" />
+        </div>
+        <h2 class="person__name">Andini Anugrah Putri, S.Farm</h2>
+        <p class="person__parents-label">Putri dari</p>
+        <p class="person__meta">
+          Bapak (Alm.) Mulyadi dan<br>
+          Ibu Reni Indrawati
+        </p>
+      </div>
+    </section>
+
+    <div class="lace-divider" aria-hidden="true"></div>
+
+  <!-- ---- BAND 3 (LIGHT CREAM): DETAIL KEGIATAN ---- -->
+    <section class="section tone-light section--details">
+      <h3 class="section__title" data-flow="fade-up">Detail Kegiatan</h3>
+
+      <div class="event" data-flow="fade-up">
+        <img src="img/icon-akad.png" alt="" class="event__icon" onerror="this.style.display='none'" />
+        <h4 class="event__name">AKAD NIKAH</h4>
+        <p class="event__meta">30 JANUARI 2027 &nbsp;|&nbsp; 08.00 PM</p>
+      </div>
+
+      <div class="event" data-flow="fade-up">
+        <img src="img/icon-resepsi.png" alt="" class="event__icon" onerror="this.style.display='none'" />
+        <h4 class="event__name">RESEPSI</h4>
+        <p class="event__meta">30 JANUARI 2027 &nbsp;|&nbsp; 10.00 PM</p>
+      </div>
+
+      <!-- Countdown -->
+      <div class="countdown" id="wedding-countdown" data-flow="fade-up" aria-live="polite">
+        <img src="img/icon-countdown.png" alt="" class="countdown__icon" onerror="this.style.display='none'" />
+        <p class="countdown__label">Menuju Hari Bahagia</p>
+        <div class="countdown__grid">
+          <div class="countdown__box">
+            <span class="countdown__num" id="cd-days">00</span>
+            <span class="countdown__unit">Hari</span>
+          </div>
+          <div class="countdown__box">
+            <span class="countdown__num" id="cd-hours">00</span>
+            <span class="countdown__unit">Jam</span>
+          </div>
+          <div class="countdown__box">
+            <span class="countdown__num" id="cd-minutes">00</span>
+            <span class="countdown__unit">Menit</span>
+          </div>
+          <div class="countdown__box">
+            <span class="countdown__num" id="cd-seconds">00</span>
+            <span class="countdown__unit">Detik</span>
+          </div>
+        </div>
+        <p class="countdown__done" id="cd-done" hidden>Hari istimewa telah tiba.</p>
+      </div>
+
+      <div class="event event--location" data-flow="fade-up">
+        <img src="img/icon-location.png" alt="" class="event__icon" onerror="this.style.display='none'" />
+        <h4 class="event__name">LOKASI</h4>
+        <p class="event__venue">YSR HIMALAYA RESORT, SUKABUMI</p>
+        <a class="btn btn--small btn--pill"
+           href="https://maps.google.com/?q=YSR+Himalaya+Resort+Sukabumi"
+           target="_blank" rel="noopener">Lihat Peta</a>
+      </div>
+    </section>
+
+    <div class="lace-divider" aria-hidden="true"></div>
+
+    <!-- ---- BAND 4 (MAROON PETALS): KETENTUAN & CATATAN UNTUK TAMU ---- -->
+    <section class="section tone-maroon section--notes">
+      <h3 class="section__title section__title--caps" data-flow="fade-up">KETENTUAN</h3>
+
+      <div class="rules-grid">
+        <div class="rule-item" data-flow="fade-up">
+          <img src="img/icon-flat-shoe.png" alt="" class="rule-item__icon" onerror="this.style.display='none'" />
+          <span>Gunakan alas kaki yang nyaman</span>
+        </div>
+        <div class="rule-item" data-flow="fade-up">
+          <img src="img/icon-no-heels.png" alt="" class="rule-item__icon" onerror="this.style.display='none'" />
+          <span>Hindari menggunakan sepatu hak tinggi</span>
+        </div>
+      </div>
+
+      <div class="note-card" data-flow="card">
+        <img src="img/lace-note-frame.png" alt="" class="note-card__frame" onerror="this.style.display='none'" />
+        <div class="note-card__content">
+          <h3 class="note-card__title">CATATAN UNTUK TAMU</h3>
+          <p>
+            Acara pernikahan kami akan berlangsung dengan konsep semi-outdoor
+            dengan hamparan rumput yang asri. Demi kenyamanan bersama, kami
+            menyarankan Bapak/Ibu/Saudara/i untuk mengenakan alas kaki yang nyaman
+            dan tidak terlalu tinggi.
+          </p>
+          <p>
+            Jika hujan turut hadir di hari bahagia kami, mari kita nikmati bersama
+            sebagai bagian dari cerita indah yang akan selalu dikenang.
+          </p>
+          <p class="note-card__closing">See you on our special day!</p>
+        </div>
+      </div>
+
+      <div data-parallax="-0.045">
+        <img src="img/botanical-sprig.png" alt="" class="botanical-sprig botanical-sprig--bottom" data-flow="scale-in" onerror="this.style.display='none'" />
+      </div>
+    </section>
+
+    <div class="lace-divider" aria-hidden="true"></div>
+
+    <!-- ---- BAND 5 (LIGHT CREAM): RSVP, AMPLOP DIGITAL & DOA HARAPAN ---- -->
+    <section class="section tone-light section--rsvp">
+      <h3 class="section__title" data-flow="fade-up">Konfirmasi Kehadiran</h3>
+      <form id="rsvp-form" class="rsvp-form" data-flow="fade-up">
+        <label class="radio">
+          <input type="radio" name="hadir" value="Saya akan datang" required>
+          Saya akan datang
+        </label>
+        <label class="radio">
+          <input type="radio" name="hadir" value="Berhalangan hadir">
+          Berhalangan hadir
+        </label>
+        <input type="number" name="jumlah" min="1" max="5" placeholder="Jumlah tamu" class="rsvp-input">
+        <button type="submit" class="btn btn--wide btn--dark-outline">Kirim Konfirmasi</button>
+        <p class="rsvp-msg" id="rsvp-msg"></p>
+      </form>
+
+      <div class="divider-line" aria-hidden="true"></div>
+
+      <!-- Amplop Digital di atas Doa & Harapan -->
+      <div class="gift-inline" id="amplop-digital" data-flow="card">
+        <h3 class="gift-inline__title">Amplop Digital</h3>
+        <p class="gift-inline__text">
+          Kehadiran dan doa restu Anda merupakan karunia yang sangat berarti bagi
+          kami. Apabila berkenan mengirimkan tanda kasih, silakan klik tombol di
+          bawah ini.
+        </p>
+        <button type="button" class="gift-cta" id="toggle-gift-cards" aria-expanded="false" aria-controls="gift-cards-panel">
+          Klik Disini <span aria-hidden="true">&rarr;</span>
+        </button>
+
+        <div class="gift-cards" id="gift-cards-panel" hidden>
+          <!-- BNI Card -->
+          <div class="bank-card">
+            <div class="bank-card__top">
+              <span class="bank-card__chip" aria-hidden="true"></span>
+              <span class="bank-card__brand bank-card__brand--bni">BNI</span>
+            </div>
+            <p class="bank-card__number" id="acc-bni">2109254176</p>
+            <div class="bank-card__bottom">
+              <span class="bank-card__holder">Qasmal Maulana</span>
+              <button type="button" class="copy-btn" data-copy="2109254176">Copy</button>
+            </div>
+          </div>
+
+          <!-- BCA Card -->
+          <div class="bank-card">
+            <div class="bank-card__top">
+              <span class="bank-card__chip" aria-hidden="true"></span>
+              <span class="bank-card__brand bank-card__brand--bca">BCA</span>
+            </div>
+            <p class="bank-card__number" id="acc-bca">5940911470</p>
+            <div class="bank-card__bottom">
+              <span class="bank-card__holder">Andini Anugrah Putri</span>
+              <button type="button" class="copy-btn" data-copy="5940911470">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider-line" aria-hidden="true"></div>
+
+      <h3 class="section__title" data-flow="fade-up">Doa &amp; Harapan</h3>
+      <form id="wish-form" class="wish-form" data-flow="fade-up">
+        <input type="text" name="nama" placeholder="Nama Anda" class="rsvp-input" required>
+        <textarea name="pesan" rows="3" placeholder="Tulis doa &amp; harapan…" class="rsvp-input" required></textarea>
+        <button type="submit" class="btn btn--wide btn--dark-outline">Kirim</button>
+      </form>
+      <div id="wish-list" class="wish-list" data-flow="fade-up"><!-- populated by JS --></div>
+    </section>
+
+    <div class="lace-divider" aria-hidden="true"></div>
+
+    <!-- ---- BAND 6 (MAROON PETALS): CLOSING ---- -->
+    <section class="section tone-maroon section--closing">
+      <p class="closing__text" data-flow="fade-up">
+        Kehadiran dan doa restu Anda merupakan hadiah terindah bagi kami.
+        Segala bentuk perhatian dan tanda kasih yang diberikan akan menjadi
+        kenangan yang berarti bagi perjalanan kami.
+      </p>
+      <p class="closing__prayer" data-flow="fade-up">
+        Semoga yang dimulai dengan doa, tumbuh dalam kebaikan, dijaga dalam
+        keberkahan, dan berakhir dalam ridha-Nya.
+      </p>
+      <p class="closing__thanks" data-flow="fade-up">
+        Terima kasih telah menjadi bagian dari awal perjalanan kami.
+      </p>
+      <h2 class="closing__names" data-flow="scale-in">Qasmal dan Andin</h2>
+      <p class="closing__hashtag" data-flow="fade-up">#qasandineverafter</p>
+    </section>
+
+  </main>
+
+  <!-- ============ FLOATING MUSIC TOGGLE ============ -->
+  <button class="music-toggle" id="music-toggle" aria-label="Toggle music">♪</button>
+  <audio id="bg-music" loop>
+    <source src="img/music.mpeg" type="audio/mpeg">
+  </audio>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
