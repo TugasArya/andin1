@@ -200,10 +200,13 @@ img{ max-width:100%; display:block; }
   font-size:.95rem;
 }
 #guest-name{
-  font-family:var(--font-script);
-  font-size:1.7rem;
+  font-family:var(--font-serif);
+  font-size:1.18rem;
+  font-weight:600;
+  font-style:italic;
+  letter-spacing:.06em;
   display:inline-block;
-  margin-top:.3rem;
+  margin-top:.35rem;
 }
 
 /* Step 1: seal breaks, card unfolds softly, cream/gold wipe rises */
