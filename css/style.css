@@ -127,7 +127,7 @@ img{ max-width:100%; display:block; }
   overflow:hidden;
   background:transparent;
   color:var(--cream);
-  transition:visibility .95s var(--flow-ease);
+  transition:visibility 2.2s var(--flow-ease);
 }
 
 .cover__curtain{
@@ -137,7 +137,7 @@ img{ max-width:100%; display:block; }
   width:50.5%;
   z-index:1;
   pointer-events:none;
-  transition:transform .95s var(--flow-ease);
+  transition:transform 2.1s cubic-bezier(0.22, 1, 0.36, 1);
   will-change:transform;
 }
 
@@ -180,7 +180,7 @@ img{ max-width:100%; display:block; }
     rgba(234, 215, 161, 0.75) 80%,
     transparent 100%
   );
-  transition:opacity .35s var(--flow-ease);
+  transition:opacity .75s var(--flow-ease);
 }
 
 .cover__card{
@@ -194,14 +194,13 @@ img{ max-width:100%; display:block; }
   color:var(--cream);
   border:1px solid rgba(201, 162, 39, 0.6);
   box-shadow:0 22px 48px rgba(0, 0, 0, 0.42);
-  transition:opacity .45s var(--flow-ease), transform .65s var(--flow-ease);
+  transition:opacity .85s var(--flow-ease), transform 1.05s var(--flow-ease);
 }
 
 .cover__inner{
   max-width:360px;
   margin:0 auto;
 }
-
 
 .cover__label{
   font-family:var(--font-serif);
@@ -254,10 +253,11 @@ img{ max-width:100%; display:block; }
   color:var(--maroon-dark);
 }
 
-/* Open state: card fades out, seam vanishes, curtains part */
+/* Open state: card fades out first, seam vanishes, curtains part slowly */
 .cover.is-opening .cover__card{
   opacity:0;
   transform:scale(0.97);
+  transition-delay:0s;
   pointer-events:none;
 }
 
@@ -267,10 +267,12 @@ img{ max-width:100%; display:block; }
 
 .cover.is-opening .cover__curtain--left{
   transform:translateX(-102%);
+  transition-delay:.25s;
 }
 
 .cover.is-opening .cover__curtain--right{
   transform:translateX(102%);
+  transition-delay:.25s;
 }
 
 .cover.is-hidden{
@@ -280,7 +282,7 @@ img{ max-width:100%; display:block; }
 
 @media (max-width: 420px){
   .cover__card{
-    padding:2.1rem 1.35rem 1.95rem;
+    padding:2rem 1.35rem;
   }
 
   .cover__names{
