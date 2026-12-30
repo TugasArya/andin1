@@ -41,7 +41,7 @@
     window.setTimeout(() => {
       cover.classList.add('is-hidden');
       invitation.scrollIntoView({ behavior: 'smooth' });
-    }, 920);
+    }, 2300);
   });
 })();
 
