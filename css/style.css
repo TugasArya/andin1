@@ -188,7 +188,7 @@ img{ max-width:100%; display:block; }
   z-index:3;
   width:100%;
   max-width:410px;
-  padding:2.45rem 1.75rem 2.3rem;
+  padding:2.3rem 1.75rem;
   border-radius:20px;
   background:rgba(74, 20, 32, 0.92);
   color:var(--cream);
@@ -202,22 +202,6 @@ img{ max-width:100%; display:block; }
   margin:0 auto;
 }
 
-.cover__seal{
-  display:grid;
-  place-items:center;
-  width:54px;
-  height:54px;
-  margin:0 auto .95rem;
-  border-radius:50%;
-  font-family:var(--font-serif);
-  font-size:.9rem;
-  font-weight:700;
-  letter-spacing:.08em;
-  color:var(--maroon-dark);
-  background:radial-gradient(circle at 30% 30%, #F5E6B8, var(--gold));
-  border:1px solid rgba(255, 255, 255, 0.45);
-  box-shadow:0 8px 18px rgba(0, 0, 0, 0.3);
-}
 
 .cover__label{
   font-family:var(--font-serif);
