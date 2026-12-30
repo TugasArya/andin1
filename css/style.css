@@ -114,7 +114,7 @@ img{ max-width:100%; display:block; }
   transform-origin:center;
 }
 
-/* ============ COVER: WAX SEAL BREAK + GENTLE UNFOLD ============ */
+/* ============ COVER: SPLIT CURTAIN (LEFT / RIGHT) ============ */
 .cover{
   position:fixed;
   inset:0;
@@ -124,37 +124,76 @@ img{ max-width:100%; display:block; }
   justify-content:center;
   text-align:center;
   padding:1.5rem;
-  transition:opacity .75s var(--flow-ease), visibility .75s var(--flow-ease);
+  overflow:hidden;
+  background:transparent;
+  transition:visibility .95s var(--flow-ease);
 }
 
-.cover__veil{
+.cover__curtain{
   position:absolute;
-  inset:0;
-  pointer-events:none;
+  top:0;
+  bottom:0;
+  width:50.5%;
   z-index:1;
+  pointer-events:none;
+  transition:transform .95s var(--flow-ease);
+  will-change:transform;
+}
+
+.cover__curtain--left{
+  left:0;
+  transform:translateX(0);
+}
+
+.cover__curtain--right{
+  right:0;
+  transform:translateX(0);
+}
+
+.cover__curtain--left::before,
+.cover__curtain--right::before{
+  background-size:200% 100%;
+}
+
+.cover__curtain--left::before{
+  background-position:left center;
+}
+
+.cover__curtain--right::before{
+  background-position:right center;
+}
+
+.cover__seam{
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:1px;
+  transform:translateX(-50%);
+  z-index:2;
+  pointer-events:none;
   background:linear-gradient(
-    180deg,
-    rgba(245, 241, 232, 0) 0%,
-    rgba(234, 215, 161, 0.22) 50%,
-    rgba(245, 241, 232, 0.96) 100%
+    to bottom,
+    transparent 0%,
+    rgba(234, 215, 161, 0.75) 20%,
+    rgba(234, 215, 161, 0.75) 80%,
+    transparent 100%
   );
-  transform:translateY(100%);
-  opacity:0;
-  transition:transform .95s var(--flow-ease), opacity .6s var(--flow-ease);
+  transition:opacity .35s var(--flow-ease);
 }
 
 .cover__card{
   position:relative;
-  z-index:2;
+  z-index:3;
   width:100%;
   max-width:410px;
-  padding:2.5rem 1.75rem 2.35rem;
+  padding:2.45rem 1.75rem 2.3rem;
   border-radius:20px;
-  background:rgba(74, 20, 32, 0.88);
+  background:rgba(74, 20, 32, 0.86);
   border:1px solid rgba(201, 162, 39, 0.55);
-  box-shadow:0 22px 48px rgba(0, 0, 0, 0.42);
+  box-shadow:0 22px 48px rgba(0, 0, 0, 0.38);
   backdrop-filter:blur(4px);
-  transition:transform .9s var(--flow-ease), opacity .7s var(--flow-ease);
+  transition:opacity .45s var(--flow-ease), transform .65s var(--flow-ease);
 }
 
 .cover__inner{ max-width:360px; margin:0 auto; }
@@ -162,19 +201,18 @@ img{ max-width:100%; display:block; }
 .cover__seal{
   display:grid;
   place-items:center;
-  width:56px;
-  height:56px;
-  margin:0 auto 1rem;
+  width:54px;
+  height:54px;
+  margin:0 auto .95rem;
   border-radius:50%;
   font-family:var(--font-serif);
-  font-size:.92rem;
+  font-size:.9rem;
   font-weight:700;
   letter-spacing:.08em;
   color:var(--maroon-dark);
   background:radial-gradient(circle at 30% 30%, #F5E6B8, var(--gold));
   border:1px solid rgba(255, 255, 255, 0.45);
-  box-shadow:0 8px 18px rgba(0, 0, 0, 0.32);
-  transition:transform .42s var(--flow-ease), opacity .38s var(--flow-ease);
+  box-shadow:0 8px 18px rgba(0, 0, 0, 0.3);
 }
 
 .cover__label{
@@ -184,6 +222,7 @@ img{ max-width:100%; display:block; }
   font-size:.8rem;
   margin-bottom:.45rem;
 }
+
 .cover__names{
   font-family:var(--font-script);
   font-size:3.1rem;
@@ -191,14 +230,17 @@ img{ max-width:100%; display:block; }
   line-height:1.1;
   margin:.4rem 0;
 }
+
 .cover__date{
   letter-spacing:.25em;
   margin-bottom:1.65rem;
 }
+
 .cover__to{
   margin-bottom:1.85rem;
   font-size:.95rem;
 }
+
 #guest-name{
   font-family:var(--font-serif);
   font-size:1.18rem;
@@ -209,32 +251,35 @@ img{ max-width:100%; display:block; }
   margin-top:.35rem;
 }
 
-/* Step 1: seal breaks, card unfolds softly, cream/gold wipe rises */
-.cover.is-opening .cover__seal{
-  opacity:0;
-  transform:scale(1.45);
-}
+/* Open state: card fades out, seam vanishes, curtains part */
 .cover.is-opening .cover__card{
-  transform:scale(1.04) translateY(-18px);
   opacity:0;
-}
-.cover.is-opening .cover__veil{
-  opacity:1;
-  transform:translateY(-12%);
+  transform:scale(0.97);
+  pointer-events:none;
 }
 
-/* Step 2: release overlay */
-.cover.is-hidden{
+.cover.is-opening .cover__seam{
   opacity:0;
+}
+
+.cover.is-opening .cover__curtain--left{
+  transform:translateX(-102%);
+}
+
+.cover.is-opening .cover__curtain--right{
+  transform:translateX(102%);
+}
+
+.cover.is-hidden{
   visibility:hidden;
   pointer-events:none;
 }
 
 @media (prefers-reduced-motion: reduce){
   .cover,
-  .cover__veil,
-  .cover__card,
-  .cover__seal{
+  .cover__curtain,
+  .cover__seam,
+  .cover__card{
     transition:none !important;
   }
 }
