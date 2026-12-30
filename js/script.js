@@ -8,7 +8,7 @@
   }
 })();
 
-/* ============ 2. OPEN INVITATION (WAX SEAL UNFOLD) ============ */
+/* ============ 2. OPEN INVITATION (SPLIT CURTAIN) ============ */
 (function(){
   const openBtn = document.getElementById('open-invitation');
   const cover = document.getElementById('cover');
@@ -41,7 +41,7 @@
     window.setTimeout(() => {
       cover.classList.add('is-hidden');
       invitation.scrollIntoView({ behavior: 'smooth' });
-    }, 780);
+    }, 920);
   });
 })();
 
