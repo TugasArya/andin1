@@ -8,16 +8,42 @@
   }
 })();
 
-/* ============ 2. OPEN INVITATION ============ */
-document.getElementById('open-invitation').addEventListener('click', () => {
-  document.getElementById('cover').classList.add('is-hidden');
-  document.getElementById('invitation').scrollIntoView({ behavior: 'smooth' });
+/* ============ 2. OPEN INVITATION (ENVELOPE SEQUENCE) ============ */
+(function(){
+  const openBtn = document.getElementById('open-invitation');
+  const cover = document.getElementById('cover');
+  const invitation = document.getElementById('invitation');
+  if (!openBtn || !cover || !invitation) return;
 
-  const audio = document.getElementById('bg-music');
-  audio.play().then(() => {
-    document.getElementById('music-toggle').classList.add('is-playing');
-  }).catch(() => {});
-});
+  let isOpening = false;
+
+  openBtn.addEventListener('click', () => {
+    if (isOpening) return;
+    isOpening = true;
+    openBtn.disabled = true;
+
+    const audio = document.getElementById('bg-music');
+    if (audio) {
+      audio.play().then(() => {
+        document.getElementById('music-toggle')?.classList.add('is-playing');
+      }).catch(() => {});
+    }
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      cover.classList.add('is-hidden');
+      invitation.scrollIntoView({ behavior: 'auto' });
+      return;
+    }
+
+    cover.classList.add('is-opening');
+
+    window.setTimeout(() => {
+      cover.classList.add('is-hidden');
+      invitation.scrollIntoView({ behavior: 'smooth' });
+    }, 760);
+  });
+})();
 
 /* ============ 3. MUSIC TOGGLE ============ */
 document.getElementById('music-toggle').addEventListener('click', function(){
