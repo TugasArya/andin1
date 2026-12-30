@@ -16,25 +16,22 @@
 
   <!-- ============ COVER / OPENING SCREEN ============ -->
   <section class="cover tone-maroon" id="cover">
-    <div class="cover__envelope">
-      <div class="cover__flap" aria-hidden="true">
+    <div class="cover__veil" aria-hidden="true"></div>
+
+    <div class="cover__card">
+      <div class="cover__inner">
         <span class="cover__seal" aria-hidden="true">Q&amp;A</span>
-      </div>
+        <p class="cover__label">The Wedding of</p>
+        <h1 class="cover__names">Qasmal &amp; Andin</h1>
+        <p class="cover__date">30 . 01 . 2027</p>
 
-      <div class="cover__card">
-        <div class="cover__inner">
-          <p class="cover__label">The Wedding of</p>
-          <h1 class="cover__names">Qasmal &amp; Andin</h1>
-          <p class="cover__date">30 . 01 . 2027</p>
+        <!-- Personalized guest name (filled by JS from ?to= param) -->
+        <p class="cover__to">
+          Kepada Bapak/Ibu/Saudara/i<br>
+          <span id="guest-name">Tamu Undangan</span>
+        </p>
 
-          <!-- Personalized guest name (filled by JS from ?to= param) -->
-          <p class="cover__to">
-            Kepada Bapak/Ibu/Saudara/i<br>
-            <span id="guest-name">Tamu Undangan</span>
-          </p>
-
-          <button type="button" class="btn btn--open" id="open-invitation">Buka Undangan</button>
-        </div>
+        <button type="button" class="btn btn--open" id="open-invitation">Buka Undangan</button>
       </div>
     </div>
   </section>
